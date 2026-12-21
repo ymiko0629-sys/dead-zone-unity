@@ -21,9 +21,9 @@ public class BunkerSceneBootstrap : MonoBehaviour
             Camera.main.gameObject.SetActive(false);
         }
 
+        CreatePlayer();
         if (buildLighting) CreateLighting();
         CreateBunker();
-        CreatePlayer();
     }
 
     private void CreateBunker()

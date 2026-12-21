@@ -6,6 +6,7 @@ public static class BunkerMaterialLibrary
     {
         Shader shader = Shader.Find("Universal Render Pipeline/Lit");
         if (shader == null) shader = Shader.Find("Standard");
+        if (shader == null) return null;
         Material material = new Material(shader);
         Texture2D texture = Resources.Load<Texture2D>("Textures/" + resourceName);
 
