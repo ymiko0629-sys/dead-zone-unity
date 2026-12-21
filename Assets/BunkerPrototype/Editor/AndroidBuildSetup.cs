@@ -17,7 +17,7 @@ public static class AndroidBuildSetup
     {
         // Cloud Build does not execute MenuItem commands. Ensure the project has
         // a real scene and a persisted build-settings entry before the build starts.
-        EditorApplication.delayCall += EnsureSceneAndBuildSettings;
+        EnsureSceneAndBuildSettings();
     }
 
     private static void EnsureSceneAndBuildSettings()
