@@ -12,6 +12,46 @@ public static class AndroidBuildSetup
     private const string BuildPath = "Builds/Android/DeadZone.apk";
     private const string PackageName = "com.indie.deadzone";
 
+    [InitializeOnLoadMethod]
+    private static void EnsureCloudBuildScene()
+    {
+        // Cloud Build does not execute MenuItem commands. Ensure the project has
+        // a real scene and a persisted build-settings entry before the build starts.
+        EditorApplication.delayCall += EnsureSceneAndBuildSettings;
+    }
+
+    private static void EnsureSceneAndBuildSettings()
+    {
+        EnsureFolders();
+
+        if (!File.Exists(MainScenePath))
+        {
+            CreateMainScene();
+            return;
+        }
+
+        EditorBuildSettingsScene[] scenes = EditorBuildSettings.scenes;
+        bool registered = false;
+        foreach (EditorBuildSettingsScene scene in scenes)
+        {
+            if (scene.path == MainScenePath && scene.enabled)
+            {
+                registered = true;
+                break;
+            }
+        }
+
+        if (!registered)
+        {
+            EditorBuildSettings.scenes = new[]
+            {
+                new EditorBuildSettingsScene(MainScenePath, true)
+            };
+            AssetDatabase.SaveAssets();
+            Debug.Log("Стартовая сцена добавлена в EditorBuildSettings: " + MainScenePath);
+        }
+    }
+
     [MenuItem("Мёртвая Зона/1. Создать стартовую сцену")]
     public static void CreateMainScene()
     {
