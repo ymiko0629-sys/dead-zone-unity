@@ -26,7 +26,7 @@ public static class AndroidBuildSetup
 
         if (!File.Exists(MainScenePath))
         {
-            CreateMainScene();
+            Debug.LogError("Сохранённая стартовая сцена отсутствует: " + MainScenePath + ". Создание сцены во время InitializeOnLoad запрещено Unity.");
             return;
         }
 
